@@ -15,7 +15,7 @@ const StatusPanel = ({ onLogout }) => {
       transition={{ duration: 0.5 }}
       className="glass-panel p-6 rounded-lg mb-6"
     >
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center mb-4 section-header">
         <h2 className="text-neon-cyan font-futuristic text-2xl tracking-wider">
           [ PLAYER STATUS ]
         </h2>

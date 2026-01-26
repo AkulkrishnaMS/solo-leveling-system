@@ -20,10 +20,10 @@ const QuestCard = ({ quest, onComplete }) => {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
       className={`
-        glass-panel p-4 rounded-lg mb-3 border
+        glass-panel p-4 rounded-lg mb-3 border-2
         ${quest.completed 
           ? 'border-neon-cyan bg-neon-cyan/10' 
-          : 'border-gray-700 hover:border-neon-cyan/50'}
+          : 'border-electric-blue hover:border-neon-cyan'}
         transition-all duration-300
       `}
     >
@@ -107,7 +107,7 @@ const QuestBoard = () => {
         transition={{ duration: 0.5, delay: 0.4 }}
         className="glass-panel p-6 rounded-lg"
       >
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-between items-center mb-6 section-header">
           <h2 className="text-neon-cyan font-futuristic text-2xl tracking-wider">
             [ ACTIVE QUESTS ]
           </h2>

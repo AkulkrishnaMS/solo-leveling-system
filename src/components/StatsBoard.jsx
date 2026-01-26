@@ -37,7 +37,7 @@ const StatsBoard = () => {
       transition={{ duration: 0.5, delay: 0.2 }}
       className="glass-panel p-6 rounded-lg mb-6"
     >
-      <h2 className="text-neon-cyan font-futuristic text-2xl mb-6 tracking-wider">
+      <h2 className="text-neon-cyan font-futuristic text-2xl mb-6 tracking-wider section-header">
         [ STATS ]
       </h2>
       
