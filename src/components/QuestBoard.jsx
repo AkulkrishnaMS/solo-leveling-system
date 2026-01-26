@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import usePlayerStore from '../store/usePlayerStore';
 import { useState } from 'react';
+import AddQuestModal from './AddQuestModal';
 
 const QuestCard = ({ quest, onComplete }) => {
   const [isCompleting, setIsCompleting] = useState(false);
@@ -26,18 +27,18 @@ const QuestCard = ({ quest, onComplete }) => {
         transition-all duration-300
       `}
     >
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
+      <div className=\"flex items-start justify-between\">
+        <div className=\"flex-1\">
           <h3 className={`font-bold mb-1 ${quest.completed ? 'text-neon-cyan line-through' : 'text-white'}`}>
             {quest.title}
           </h3>
-          <p className="text-gray-400 text-sm mb-2">{quest.description}</p>
+          <p className=\"text-gray-400 text-sm mb-2\">{quest.description}</p>
           
-          <div className="flex gap-3 text-xs">
-            <span className="text-neon-blue">
+          <div className=\"flex gap-3 text-xs\">
+            <span className=\"text-neon-blue font-bold\">
               +{quest.xpReward} XP
             </span>
-            <span className="text-yellow-400">
+            <span className=\"text-yellow-400 font-bold\">
               +{quest.statReward.amount} {quest.statReward.stat.toUpperCase()}
             </span>
           </div>
@@ -45,26 +46,35 @@ const QuestCard = ({ quest, onComplete }) => {
         
         {!quest.completed && (
           <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(0, 255, 157, 0.6)' }}
             whileTap={{ scale: 0.95 }}
             onClick={handleComplete}
             className={`
-              px-4 py-2 rounded font-bold text-sm
-              bg-neon-cyan/20 border border-neon-cyan text-neon-cyan
-              hover:bg-neon-cyan hover:text-dark-bg
-              transition-all duration-300
+              px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wider
+              bg-gradient-to-r from-neon-cyan to-neon-blue text-dark-bg
+              hover:from-neon-blue hover:to-neon-cyan
+              transition-all duration-300 relative overflow-hidden
               ${isCompleting ? 'animate-pulse' : ''}
             `}
-            style={{
-              boxShadow: '0 0 10px rgba(0, 255, 157, 0.3)',
-            }}
           >
-            Complete
+            {/* Shine effect */}
+            <motion.div
+              className=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent\"
+              animate={{ x: ['-100%', '200%'] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+            <span className=\"relative z-10\">Complete</span>
           </motion.button>
         )}
         
         {quest.completed && (
-          <div className="text-neon-cyan text-2xl">✓</div>
+          <motion.div 
+            initial={{ scale: 0, rotate: -180 }}
+            animate={{ scale: 1, rotate: 0 }}
+            className=\"text-neon-cyan text-3xl\"
+          >
+            ✓
+          </motion.div>
         )}
       </div>
     </motion.div>
@@ -75,6 +85,7 @@ const QuestBoard = () => {
   const { quests, completeQuest } = usePlayerStore();
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [levelUpData, setLevelUpData] = useState(null);
+  const [showAddQuest, setShowAddQuest] = useState(false);
 
   const handleComplete = (questId) => {
     const result = completeQuest(questId);
@@ -96,9 +107,21 @@ const QuestBoard = () => {
         transition={{ duration: 0.5, delay: 0.4 }}
         className="glass-panel p-6 rounded-lg"
       >
-        <h2 className="text-neon-cyan font-futuristic text-2xl mb-6 tracking-wider">
-          [ ACTIVE QUESTS ]
-        </h2>
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-neon-cyan font-futuristic text-2xl tracking-wider">
+            [ ACTIVE QUESTS ]
+          </h2>
+          <motion.button
+            onClick={() => setShowAddQuest(true)}
+            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(0, 255, 157, 0.5)' }}
+            whileTap={{ scale: 0.95 }}
+            className="px-4 py-2 bg-neon-cyan/20 border-2 border-neon-cyan text-neon-cyan rounded-lg
+                     hover:bg-neon-cyan hover:text-dark-bg font-bold text-sm uppercase
+                     transition-all duration-300"
+          >
+            + Add Quest
+          </motion.button>
+        </div>
         
         <AnimatePresence>
           {quests.map((quest) => (
@@ -107,13 +130,26 @@ const QuestBoard = () => {
         </AnimatePresence>
         
         {incompleteDailyQuests.length > 0 && (
-          <div className="mt-6 p-4 bg-neon-red/10 border border-neon-red/50 rounded-lg">
-            <p className="text-neon-red text-sm font-bold">
-              ⚠ Daily Penalty: If quests remain incomplete → -3 Discipline
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6 p-4 bg-neon-red/10 border-2 border-neon-red/50 rounded-lg relative overflow-hidden"
+          >
+            <motion.div
+              className="absolute inset-0 bg-neon-red/5"
+              animate={{ opacity: [0.3, 0.6, 0.3] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <p className="text-neon-red text-sm font-bold relative z-10 flex items-center gap-2">
+              <span className="text-xl">⚠</span>
+              Daily Penalty: If quests remain incomplete → -3 Discipline
             </p>
-          </div>
+          </motion.div>
         )}
       </motion.div>
+
+      {/* Add Quest Modal */}
+      <AddQuestModal isOpen={showAddQuest} onClose={() => setShowAddQuest(false)} />
 
       {/* Quest Cleared Overlay */}
       <AnimatePresence>

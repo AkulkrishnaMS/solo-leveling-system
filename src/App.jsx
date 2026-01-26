@@ -1,10 +1,57 @@
+import { useState, useEffect } from 'react';
 import Background from './components/Background';
 import StatusPanel from './components/StatusPanel';
 import StatsBoard from './components/StatsBoard';
 import QuestBoard from './components/QuestBoard';
+import LoginScreen from './components/LoginScreen';
+import PenaltyNotification from './components/PenaltyNotification';
+import usePlayerStore from './store/usePlayerStore';
 import './App.css'
 
 function App() {
+  const { player, setPlayerName, resetDailyQuests, applyPenalty, updateStreak, quests } = usePlayerStore();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showPenalty, setShowPenalty] = useState(false);
+
+  useEffect(() => {
+    // Check if player name exists
+    if (player.name && player.name !== 'Player') {
+      setIsLoggedIn(true);
+    }
+
+    // Check for daily reset
+    const lastCheck = localStorage.getItem('lastDailyCheck');
+    const today = new Date().toDateString();
+    
+    if (lastCheck && lastCheck !== today) {
+      // Check if there were incomplete quests
+      const incompleteDailyQuests = quests.filter(q => q.isDaily && !q.completed);
+      if (incompleteDailyQuests.length > 0) {
+        applyPenalty();
+        setShowPenalty(true);
+      }
+      resetDailyQuests();
+    }
+    
+    localStorage.setItem('lastDailyCheck', today);
+  }, []);
+
+  const handleLogin = (name) => {
+    setPlayerName(name);
+    updateStreak();
+    setIsLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    if (confirm('Are you sure you want to logout? Your progress is saved.')) {
+      setIsLoggedIn(false);
+    }
+  };
+
+  if (!isLoggedIn) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
   return (
     <div className="min-h-screen relative">
       <Background />
@@ -22,7 +69,7 @@ function App() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Column - Status and Stats */}
           <div className="lg:col-span-1 space-y-6">
-            <StatusPanel />
+            <StatusPanel onLogout={handleLogout} />
             <StatsBoard />
           </div>
 
@@ -32,6 +79,9 @@ function App() {
           </div>
         </div>
       </div>
+
+      {/* Penalty Notification */}
+      <PenaltyNotification show={showPenalty} onClose={() => setShowPenalty(false)} />
     </div>
   )
 }
