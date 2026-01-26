@@ -22,7 +22,8 @@ const LoginScreen = ({ onLogin }) => {
         {[...Array(30)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-neon-cyan rounded-full"
+            className="absolute w-1 h-1 bg-electric-blue rounded-full"
+            style={{ boxShadow: '0 0 3px rgba(0, 212, 255, 0.6)' }}
             initial={{
               x: Math.random() * window.innerWidth,
               y: Math.random() * window.innerHeight,

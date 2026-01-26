@@ -7,11 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        'neon-cyan': '#00ff9d',
-        'neon-blue': '#00d4ff',
+        'neon-cyan': '#00d4ff',
+        'neon-blue': '#0099ff',
+        'electric-blue': '#4d9fff',
         'neon-red': '#ff3366',
-        'dark-bg': '#0a0e14',
-        'dark-panel': '#1a1f2e',
+        'dark-bg': '#050a1a',
+        'dark-panel': '#0a1428',
       },
       fontFamily: {
         'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],

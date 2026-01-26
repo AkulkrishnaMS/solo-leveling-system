@@ -27,18 +27,18 @@ const QuestCard = ({ quest, onComplete }) => {
         transition-all duration-300
       `}
     >
-      <div className=\"flex items-start justify-between\">
-        <div className=\"flex-1\">
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
           <h3 className={`font-bold mb-1 ${quest.completed ? 'text-neon-cyan line-through' : 'text-white'}`}>
             {quest.title}
           </h3>
-          <p className=\"text-gray-400 text-sm mb-2\">{quest.description}</p>
+          <p className="text-gray-400 text-sm mb-2">{quest.description}</p>
           
-          <div className=\"flex gap-3 text-xs\">
-            <span className=\"text-neon-blue font-bold\">
+          <div className="flex gap-3 text-xs">
+            <span className="text-neon-blue font-bold">
               +{quest.xpReward} XP
             </span>
-            <span className=\"text-yellow-400 font-bold\">
+            <span className="text-yellow-400 font-bold">
               +{quest.statReward.amount} {quest.statReward.stat.toUpperCase()}
             </span>
           </div>
@@ -59,11 +59,11 @@ const QuestCard = ({ quest, onComplete }) => {
           >
             {/* Shine effect */}
             <motion.div
-              className=\"absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent\"
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
               animate={{ x: ['-100%', '200%'] }}
               transition={{ duration: 1.5, repeat: Infinity }}
             />
-            <span className=\"relative z-10\">Complete</span>
+            <span className="relative z-10">Complete</span>
           </motion.button>
         )}
         
@@ -71,7 +71,7 @@ const QuestCard = ({ quest, onComplete }) => {
           <motion.div 
             initial={{ scale: 0, rotate: -180 }}
             animate={{ scale: 1, rotate: 0 }}
-            className=\"text-neon-cyan text-3xl\"
+            className="text-neon-cyan text-3xl"
           >
             ✓
           </motion.div>

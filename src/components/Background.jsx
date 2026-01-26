@@ -3,14 +3,15 @@ import { motion } from 'framer-motion';
 const Background = () => {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
-      {/* Gradient background */}
+      {/* Dark gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-dark-bg via-dark-panel to-dark-bg" />
       
-      {/* Animated particles */}
-      {[...Array(20)].map((_, i) => (
+      {/* Reduced particles - only 8 for cleaner look */}
+      {[...Array(8)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute w-1 h-1 bg-neon-cyan rounded-full opacity-30"
+          className="absolute w-1 h-1 bg-electric-blue rounded-full opacity-25"
+          style={{ boxShadow: '0 0 4px rgba(0, 212, 255, 0.8)' }}
           initial={{
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
@@ -20,24 +21,12 @@ const Background = () => {
             x: [null, Math.random() * window.innerWidth],
           }}
           transition={{
-            duration: 10 + Math.random() * 20,
+            duration: 15 + Math.random() * 25,
             repeat: Infinity,
             ease: 'linear',
           }}
         />
       ))}
-      
-      {/* Grid overlay */}
-      <div 
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(0, 255, 157, 0.3) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0, 255, 157, 0.3) 1px, transparent 1px)
-          `,
-          backgroundSize: '50px 50px',
-        }}
-      />
     </div>
   );
 };

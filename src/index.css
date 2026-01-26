@@ -17,7 +17,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Scanline effect overlay */
+/* Subtle scanline effect - much lighter */
 body::before {
   content: '';
   position: fixed;
@@ -27,14 +27,14 @@ body::before {
   height: 100%;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.15),
-    rgba(0, 0, 0, 0.15) 1px,
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.05) 1px,
     transparent 1px,
-    transparent 2px
+    transparent 3px
   );
   pointer-events: none;
   z-index: 9999;
-  animation: scanline 8s linear infinite;
+  animation: scanline 10s linear infinite;
 }
 
 @keyframes scanline {
@@ -45,20 +45,20 @@ body::before {
 /* Neon glow text utility class */
 .neon-text {
   text-shadow: 
-    0 0 5px rgba(0, 255, 157, 0.8),
-    0 0 10px rgba(0, 255, 157, 0.6),
-    0 0 20px rgba(0, 255, 157, 0.4),
-    0 0 40px rgba(0, 255, 157, 0.2);
+    0 0 7px rgba(0, 212, 255, 0.9),
+    0 0 15px rgba(0, 153, 255, 0.7),
+    0 0 25px rgba(77, 159, 255, 0.5),
+    0 0 45px rgba(0, 212, 255, 0.3);
 }
 
 /* Glass panel effect */
 .glass-panel {
-  background: rgba(26, 31, 46, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 255, 157, 0.3);
+  background: rgba(10, 20, 40, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.4);
   box-shadow: 
-    0 0 20px rgba(0, 255, 157, 0.1),
-    inset 0 0 20px rgba(0, 255, 157, 0.05);
+    0 0 25px rgba(0, 153, 255, 0.15),
+    inset 0 0 25px rgba(0, 212, 255, 0.08);
   position: relative;
 }
 
@@ -68,13 +68,14 @@ body::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 1px;
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(0, 255, 157, 0.5),
+    rgba(0, 212, 255, 0.6),
     transparent
   );
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
 }
 
 /* Custom scrollbar */
