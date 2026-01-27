@@ -5,6 +5,9 @@ import StatsBoard from './components/StatsBoard';
 import QuestBoard from './components/QuestBoard';
 import LoginScreen from './components/LoginScreen';
 import PenaltyNotification from './components/PenaltyNotification';
+import AchievementNotification from './components/AchievementNotification';
+import AchievementsPanel from './components/AchievementsPanel';
+import StatisticsPanel from './components/StatisticsPanel';
 import usePlayerStore from './store/usePlayerStore';
 import './App.css'
 
@@ -66,22 +69,27 @@ function App() {
         </header>
 
         {/* Main Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* Left Column - Status and Stats */}
           <div className="lg:col-span-1 space-y-6">
             <StatusPanel onLogout={handleLogout} />
             <StatsBoard />
           </div>
 
-          {/* Right Column - Quests */}
-          <div className="lg:col-span-2">
+          {/* Right Column - Quests and Achievements */}
+          <div className="lg:col-span-2 space-y-6">
             <QuestBoard />
+            <AchievementsPanel />
           </div>
         </div>
+
+        {/* Full Width Statistics */}
+        <StatisticsPanel />
       </div>
 
-      {/* Penalty Notification */}
+      {/* Notifications */}
       <PenaltyNotification show={showPenalty} onClose={() => setShowPenalty(false)} />
+      <AchievementNotification />
     </div>
   )
 }

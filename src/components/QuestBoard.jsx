@@ -13,6 +13,33 @@ const QuestCard = ({ quest, onComplete }) => {
     }, 300);
   };
 
+  // Difficulty badge styling
+  const getDifficultyStyle = (difficulty) => {
+    switch(difficulty) {
+      case 'easy':
+        return 'bg-green-500/20 border-green-500 text-green-400';
+      case 'medium':
+        return 'bg-yellow-500/20 border-yellow-500 text-yellow-400';
+      case 'hard':
+        return 'bg-red-500/20 border-red-500 text-red-400';
+      default:
+        return 'bg-gray-500/20 border-gray-500 text-gray-400';
+    }
+  };
+
+  // Category emoji
+  const getCategoryEmoji = (category) => {
+    const emojis = {
+      coding: '💻',
+      study: '📚',
+      fitness: '💪',
+      work: '💼',
+      creative: '🎨',
+      other: '⚡'
+    };
+    return emojis[category] || '⚡';
+  };
+
   return (
     <motion.div
       layout
@@ -29,9 +56,18 @@ const QuestCard = ({ quest, onComplete }) => {
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h3 className={`font-bold mb-1 ${quest.completed ? 'text-neon-cyan line-through' : 'text-white'}`}>
-            {quest.title}
-          </h3>
+          <div className="flex items-center gap-2 mb-2">
+            <h3 className={`font-bold ${quest.completed ? 'text-neon-cyan line-through' : 'text-white'}`}>
+              {quest.title}
+            </h3>
+            <span className="text-lg">{getCategoryEmoji(quest.category)}</span>
+            <span className={`
+              px-2 py-0.5 rounded text-xs font-bold uppercase border
+              ${getDifficultyStyle(quest.difficulty)}
+            `}>
+              {quest.difficulty}
+            </span>
+          </div>
           <p className="text-gray-400 text-sm mb-2">{quest.description}</p>
           
           <div className="flex gap-3 text-xs">

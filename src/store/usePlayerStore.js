@@ -33,6 +33,8 @@ const usePlayerStore = create(
           statReward: { stat: 'intelligence', amount: 2 },
           completed: false,
           isDaily: true,
+          difficulty: 'medium',
+          category: 'coding',
         },
         {
           id: 2,
@@ -42,6 +44,8 @@ const usePlayerStore = create(
           statReward: { stat: 'focus', amount: 1 },
           completed: false,
           isDaily: true,
+          difficulty: 'easy',
+          category: 'study',
         },
         {
           id: 3,
@@ -51,6 +55,8 @@ const usePlayerStore = create(
           statReward: { stat: 'strength', amount: 1 },
           completed: false,
           isDaily: true,
+          difficulty: 'easy',
+          category: 'fitness',
         },
       ],
 
@@ -61,6 +67,26 @@ const usePlayerStore = create(
         lastActivityDate: null,
       },
 
+      // Achievements
+      achievements: [
+        { id: 'first_quest', name: 'First Steps', description: 'Complete your first quest', icon: '🎯', unlocked: false },
+        { id: 'level_5', name: 'Rising Hunter', description: 'Reach level 5', icon: '⬆️', unlocked: false },
+        { id: 'level_10', name: 'Veteran Hunter', description: 'Reach level 10', icon: '🔥', unlocked: false },
+        { id: 'streak_3', name: 'Dedicated', description: 'Maintain a 3-day streak', icon: '📅', unlocked: false },
+        { id: 'streak_7', name: 'Committed', description: 'Maintain a 7-day streak', icon: '🔰', unlocked: false },
+        { id: 'streak_30', name: 'Elite Grinder', description: 'Maintain a 30-day streak', icon: '👑', unlocked: false },
+        { id: 'complete_10', name: 'Quest Master', description: 'Complete 10 quests', icon: '✅', unlocked: false },
+        { id: 'complete_50', name: 'Quest Legend', description: 'Complete 50 quests', icon: '🏆', unlocked: false },
+        { id: 'hard_quest', name: 'Challenge Accepted', description: 'Complete a hard quest', icon: '💪', unlocked: false },
+        { id: 'all_stats_50', name: 'Balanced Hunter', description: 'Get all stats to 50+', icon: '⚖️', unlocked: false },
+      ],
+      
+      totalQuestsCompleted: 0,
+      newAchievements: [], // Recently unlocked achievements
+
+      // Activity history for statistics
+      activityHistory: [], // { date, questsCompleted, xpGained, level }
+
       // Actions
       completeQuest: (questId) => {
         const state = get();
@@ -68,7 +94,16 @@ const usePlayerStore = create(
         
         if (!quest || quest.completed) return;
 
-        const newXP = state.player.totalXP + quest.xpReward;
+        // Apply difficulty multiplier
+        const difficultyMultipliers = {
+          easy: 1,
+          medium: 1.5,
+          hard: 2
+        };
+        const multiplier = difficultyMultipliers[quest.difficulty] || 1;
+        const finalXP = Math.round(quest.xpReward * multiplier);
+
+        const newXP = state.player.totalXP + finalXP;
         const { level, currentXP, xpForNextLevel } = getLevelFromXP(newXP);
         const oldLevel = state.player.level;
         
@@ -87,6 +122,76 @@ const usePlayerStore = create(
           });
         }
 
+        // Update total quests completed
+        const newTotalCompleted = state.totalQuestsCompleted + 1;
+
+        // Check for new achievements
+        const newlyUnlocked = [];
+        const updatedAchievements = state.achievements.map(achievement => {
+          if (achievement.unlocked) return achievement;
+
+          let shouldUnlock = false;
+
+          // First quest
+          if (achievement.id === 'first_quest' && newTotalCompleted === 1) shouldUnlock = true;
+          
+          // Quest count achievements
+          if (achievement.id === 'complete_10' && newTotalCompleted >= 10) shouldUnlock = true;
+          if (achievement.id === 'complete_50' && newTotalCompleted >= 50) shouldUnlock = true;
+          
+          // Level achievements
+          if (achievement.id === 'level_5' && level >= 5) shouldUnlock = true;
+          if (achievement.id === 'level_10' && level >= 10) shouldUnlock = true;
+          
+          // Hard quest achievement
+          if (achievement.id === 'hard_quest' && quest.difficulty === 'hard') shouldUnlock = true;
+          
+          // Streak achievements (checked separately)
+          if (achievement.id === 'streak_3' && state.streak.current >= 3) shouldUnlock = true;
+          if (achievement.id === 'streak_7' && state.streak.current >= 7) shouldUnlock = true;
+          if (achievement.id === 'streak_30' && state.streak.current >= 30) shouldUnlock = true;
+          
+          // All stats balanced
+          if (achievement.id === 'all_stats_50') {
+            const allAbove50 = Object.values(newStats).every(stat => stat >= 50);
+            if (allAbove50) shouldUnlock = true;
+          }
+
+          if (shouldUnlock) {
+            newlyUnlocked.push(achievement);
+            return { ...achievement, unlocked: true };
+          }
+          return achievement;
+        });
+
+        // Update activity history
+        const today = new Date().toDateString();
+        const existingEntryIndex = state.activityHistory.findIndex(entry => entry.date === today);
+        let newActivityHistory = [...state.activityHistory];
+        
+        if (existingEntryIndex !== -1) {
+          // Update existing entry
+          newActivityHistory[existingEntryIndex] = {
+            ...newActivityHistory[existingEntryIndex],
+            questsCompleted: newActivityHistory[existingEntryIndex].questsCompleted + 1,
+            xpGained: newActivityHistory[existingEntryIndex].xpGained + finalXP,
+            level: level,
+          };
+        } else {
+          // Add new entry
+          newActivityHistory.push({
+            date: today,
+            questsCompleted: 1,
+            xpGained: finalXP,
+            level: level,
+          });
+        }
+
+        // Keep only last 30 days
+        if (newActivityHistory.length > 30) {
+          newActivityHistory = newActivityHistory.slice(-30);
+        }
+
         set({
           player: {
             ...state.player,
@@ -99,9 +204,13 @@ const usePlayerStore = create(
           quests: state.quests.map((q) =>
             q.id === questId ? { ...q, completed: true } : q
           ),
+          totalQuestsCompleted: newTotalCompleted,
+          achievements: updatedAchievements,
+          newAchievements: newlyUnlocked,
+          activityHistory: newActivityHistory,
         });
 
-        return { leveledUp, newLevel: level };
+        return { leveledUp, newLevel: level, achievements: newlyUnlocked };
       },
 
       addQuest: (quest) => {
@@ -156,6 +265,10 @@ const usePlayerStore = create(
         set((state) => ({
           player: { ...state.player, name },
         }));
+      },
+
+      clearNewAchievements: () => {
+        set({ newAchievements: [] });
       },
     }),
     {

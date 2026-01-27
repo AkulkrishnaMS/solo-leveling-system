@@ -10,6 +10,8 @@ const AddQuestModal = ({ isOpen, onClose }) => {
     xpReward: 10,
     stat: 'intelligence',
     statAmount: 1,
+    difficulty: 'easy',
+    category: 'coding',
   });
 
   const handleSubmit = (e) => {
@@ -27,6 +29,8 @@ const AddQuestModal = ({ isOpen, onClose }) => {
       xpReward: 10,
       stat: 'intelligence',
       statAmount: 1,
+      difficulty: 'easy',
+      category: 'coding',
     });
     onClose();
   };
@@ -124,6 +128,39 @@ const AddQuestModal = ({ isOpen, onClose }) => {
                     <option value="discipline">Discipline</option>
                     <option value="energy">Energy</option>
                   </select>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-gray-400 text-sm mb-2 font-mono">Difficulty</label>
+                    <select
+                      value={formData.difficulty}
+                      onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
+                      className="w-full px-4 py-2 bg-gray-900/50 border border-gray-700 rounded-lg
+                               text-white focus:border-neon-cyan focus:outline-none transition-all"
+                    >
+                      <option value="easy">Easy</option>
+                      <option value="medium">Medium</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-gray-400 text-sm mb-2 font-mono">Category</label>
+                    <select
+                      value={formData.category}
+                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                      className="w-full px-4 py-2 bg-gray-900/50 border border-gray-700 rounded-lg
+                               text-white focus:border-neon-cyan focus:outline-none transition-all"
+                    >
+                      <option value="coding">💻 Coding</option>
+                      <option value="study">📚 Study</option>
+                      <option value="fitness">💪 Fitness</option>
+                      <option value="work">💼 Work</option>
+                      <option value="creative">🎨 Creative</option>
+                      <option value="other">⚡ Other</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="flex gap-3 mt-6">
